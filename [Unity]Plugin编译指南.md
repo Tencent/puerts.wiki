@@ -7,7 +7,7 @@ Puerts Unity的核心源码包含 C# 和 C++ plugin 两部分，其中C#代码�
 Puerts采用`github action`进行自动化构建。因此，你可以很容易地在 .github/workflows/build_unity_plugins.yml 中找到编译 C++ plugins 的步骤。
 
 以 macos 为例。你可以在 build_unity_plugins.yml 中找到构建的几大步骤:
-1. 下载v8/quickjs产物
+1. 下载v8/quickjs/node依赖库
 ```
 - name: Download artifact
   uses: dawidd6/action-download-artifact@v2
