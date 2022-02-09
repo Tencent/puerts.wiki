@@ -1,6 +1,4 @@
-Puerts采用`BSD 3-Clause`协议，允许开发者在自己的游戏或程序中魔改Puerts代码。
-
-Puerts Unity的核心源码包含 C# 和 C++ plugin 两部分，其中C#代码是比较好改的。但 C++ 部分如果要修改，就需要对 C++ 代码进行重新编译，再将产物动态库/静态库重新放入 Unity 的 Plugins 目录下。
+在unity里使用puerts时，Plugins目录的puerts.dll,puerts.bundle等，都是C++编译成的native plugin。
 
 ## Puerts 本身是怎么编译 C++ plugin 的？
 
