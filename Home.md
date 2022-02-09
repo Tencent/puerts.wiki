@@ -1,1 +1,1 @@
-Welcome to the puerts wiki!
+请从右侧目录查看你感兴趣的内容
