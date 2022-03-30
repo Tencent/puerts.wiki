@@ -34,5 +34,5 @@ puerts负责构建v8依赖库的仓库是https://github.com/puerts/backend-v8（
 
 当然，在此之前你需要先准备好相关的构建编译工具，比如XCode、VisualStudio、CMake等，这部分内容在互联网上很容易能搜到，就不多表述了。
 
-1. 将`build_v8`或者`build_quickjs`等JS引擎的构建产物放入`unity/native_src`目录，它们可以在github项目首页的`Actions`tab里找到。（其中需要注意的是，因为github action页面的编排的问题，鼠标滚动的时候需要将鼠标放在页面比较边缘的位置）
+1. 将 https://github.com/puerts/backend-v8 或者 https://github.com/puerts/backend-quickjs 等JS引擎的构建产物放入`unity/native_src`目录，它们可以在github项目首页的`Actions`tab里找到。（其中需要注意的是，因为github action页面的编排的问题，鼠标滚动的时候需要将鼠标放在页面比较边缘的位置）
 2. 执行对应操作系统的构建脚本，并将你需要的JS引擎作为参数传入，比如`sh make_osx.sh quickjs`。如果不传最后的参数，默认为v8。
