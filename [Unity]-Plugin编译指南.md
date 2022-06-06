@@ -24,10 +24,10 @@ puerts负责构建v8依赖库的仓库是https://github.com/puerts/backend-v8（
 - name: Build
   run: |
     cd unity/native_src
-    sh ./make_osx.sh
+    node make.js --platform osx
 ```
 说明：
-这个`make_osx.sh`会调用`cmake`启动c++编译，最终在 `unity/native_src` 目录下生成build_osx_v8目录。里面就包含着我们需要的构建产物：puerts.bundle。
+这个`node make.js`会调用`cmake`启动c++编译，最终在 `unity/native_src` 目录下生成build_osx_v8目录。里面就包含着我们需要的构建产物：puerts.bundle。
 
 ## 本地构建
 如果要本地构建puerts，只需要按照上述github action workflow的流程跑一遍即可。
@@ -35,4 +35,4 @@ puerts负责构建v8依赖库的仓库是https://github.com/puerts/backend-v8（
 当然，在此之前你需要先准备好相关的构建编译工具，比如XCode、VisualStudio、CMake等，这部分内容在互联网上很容易能搜到，就不多表述了。
 
 1. 将 https://github.com/puerts/backend-v8 或者 https://github.com/puerts/backend-quickjs 等JS引擎的构建产物放入`unity/native_src`目录，它们可以在github项目首页的`Actions`tab里找到。（其中需要注意的是，因为github action页面的编排的问题，鼠标滚动的时候需要将鼠标放在页面比较边缘的位置）
-2. 执行对应操作系统的构建脚本，并将你需要的JS引擎作为参数传入，比如`sh make_osx.sh quickjs`。如果不传最后的参数，默认为v8。
+2. 执行`node make.js`，并将你需要的JS引擎作为参数传入，比如`node make.js --backend quickjs`。如果不传最后的参数，默认为v8。`node make.js -h`可以看到更多的编译选项，如编译其他平台的plugin或者是调试版本plugin
