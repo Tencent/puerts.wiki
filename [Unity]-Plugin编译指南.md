@@ -29,6 +29,8 @@ puerts负责构建v8依赖库的仓库是https://github.com/puerts/backend-v8（
 说明：
 这个`node make.js`会调用`cmake`启动c++编译，最终在 `unity/native_src` 目录下生成build_osx_v8目录。里面就包含着我们需要的构建产物：puerts.bundle。
 
+> 1.3版本及以前，这里用的是sh make_osx.sh
+
 ## 本地构建
 如果要本地构建puerts，只需要按照上述github action workflow的流程跑一遍即可。
 
