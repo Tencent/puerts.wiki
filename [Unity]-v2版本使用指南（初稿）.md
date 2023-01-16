@@ -29,7 +29,7 @@ v2版本的优化仅针对Unity Il2cpp模式。
 ### 4. 兼容性
 v2版本有以下地方与原版不一致：
 1. DateTime不再映射到js Date对象，见：https://github.com/Tencent/puerts/issues/1145
-2. TypedValue只能传给object类型
+2. TypedValue只能传给object类型，不具备选择重载的作用。
 3. 反射模式下，如果一个函数无重载也无默认参数，不会进行参数检查
 4. Ref所使用的下标由['value']变为[0]（尽量使用puer.$ref和puer.$unref的话，不受影响）
 5. 1.4版本log中提到过的，2.0版本没有自带require
