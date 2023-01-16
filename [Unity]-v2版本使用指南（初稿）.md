@@ -14,17 +14,17 @@ v2版本的优化仅针对Unity Il2cpp模式。
 1. git clone下puerts项目并切换到unity-2.0.x分支。
 2. 在unity项目中，Package Manager里使用`add package from disk`，添加 `puer目录/unity/Assets/core/upm/package.json`
 3. 编译mono版本plugin：cd到`puer目录/unity/native_src/`，输入编译命令，比如`node ../cli make --backend v8_9.4 --platform win --platform x64 --debug`
-4. 进入Unity的`Player Settings`，添加两个Scripting Define Symbols: `CPP_OUTPUT_TO_NATIVE_SRC`, `EXPERIMENTAL_IL2CPP_PUERTS`。顺便可将script backend切换为`il2cpp`
+4. 进入Unity的`Player Settings`，添加两个Scripting Define Symbols: `CPP_OUTPUT_TO_NATIVE_SRC_UPM`, `EXPERIMENTAL_IL2CPP_PUERTS`。顺便可将script backend切换为`il2cpp`。
 5. 编译il2cpp版本plugin：点击Unity的`PuerTS/Generate FunctionBridge.h`。然后切出去cd到`puer目录/unity/native_src/il2cpp`，输入和步骤3相同的编译命令。
 6. 即可正常使用puerts。v2版本puerts的效果将在你编译出il2cpp产物时生效，Editor下还是原版。
  
 ### 3. 原理解释
-1. FunctionBridge.h
-  * 由于我们尽量让v8和il2cpp直接交互，所以il2cpp版本里，wrapper就是C++的形式而非C#的形式。FunctionBridge.h承担的就是原有的wrapper角色。
-  * FunctionBridge.h目前是需要编译进nativePlugins的，所以il2cpp版本才需要你经常自行编译native plugin.
-  * 不同函数签名的函数会在FunctionBridge.h里生成一个对应的wrapper函数。当然我们也支持反射的方式调用，其性能目前浅测也相差不大。
-  * 在Unity中，我们提供了`Generate FunctionBridge.h`，会全量遍历所有Assembly，生成所有函数的wrapper。另外也提供了`Generate FunctionBridge.h(Configure)`，只会为生成列表中配置的类生成wrapper，其余使用反射机制调用。
-  * `Generate FunctionBridge.h`同时还会生成C#到JS调用的bridge，因此不再需要UsingFunc和UsingAction
+* 由于我们尽量让v8和il2cpp直接交互，所以il2cpp版本里，wrapper就是C++的形式而非C#的形式。FunctionBridge.h承担的就是原有的wrapper角色。
+* FunctionBridge.h目前是需要编译进nativePlugins的，所以il2cpp版本才需要你经常自行编译native plugin.
+* 不同函数签名的函数会在FunctionBridge.h里生成一个对应的wrapper函数。当然我们也支持反射的方式调用，其性能目前浅测也相差不大。
+* 在Unity中，我们提供了`Generate FunctionBridge.h`，会全量遍历所有Assembly，生成所有函数的wrapper。另外也提供了`Generate FunctionBridge.h(Configure)`，只会为生成列表中配置的类生成wrapper，其余使用反射机制调用。
+* `Generate FunctionBridge.h`同时还会生成C#到JS调用的bridge，因此不再需要UsingFunc和UsingAction
+* 安装步骤中`CPP_OUTPUT_TO_NATIVE_SRC_UPM`就是为了让FunctionBridge.h直接生成到native_src_il2cpp目录。如果你不是使用upm方式安装puerts，则可以不添加该def，自行将头文件复制过去。
 
 ### 4. 兼容性
 v2版本有以下地方与原版不一致：
