@@ -23,7 +23,7 @@ v2版本的优化仅针对Unity Il2cpp模式。
 * 由于我们尽量让v8和il2cpp直接交互，所以il2cpp版本里，wrapper就是C++的形式而非C#的形式。FunctionBridge.h承担的就是原有的wrapper角色。
 * 不同函数签名的函数会在FunctionBridge.h里生成一个对应的wrapper函数。当然我们也支持反射的方式调用，其性能目前浅测也相差不大。
 * FunctionBridge.h目前是需要编译进nativePlugins的，所以il2cpp版本才需要你经常自行编译native plugin.
-* 在Unity中，我们提供了`Generate FunctionBridge.h`，是全量遍历所有Assembly，生成所有函数的wrapper。另外也提供了`Generate FunctionBridge.h(Configure)`，是只为生成列表中配置的类生成wrapper，其余使用反射机制调用。
+* 在Unity中，我们提供了`Generate FunctionBridge.h`，会全量遍历所有Assembly，生成所有函数的wrapper。另外也提供了`Generate FunctionBridge.h(Configure)`，只会为生成列表中配置的类生成wrapper，其余使用反射机制调用。
 * `Generate FunctionBridge.h`同时还会生成C#到JS调用的bridge，因此不再需要UsingFunc和UsingAction
 
 ### 4. 兼容性
