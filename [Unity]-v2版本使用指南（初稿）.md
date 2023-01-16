@@ -18,7 +18,7 @@ v2版本的优化仅针对Unity Il2cpp模式。
 5. 编译il2cpp版本plugin：点击Unity的`PuerTS/Generate FunctionBridge.h`。然后切出去cd到`puer目录/unity/native_src/il2cpp`，输入和步骤3相同的编译命令。
 6. 即可正常使用puerts。v2版本puerts的效果将在你编译出il2cpp产物时生效，Editor下还是原版。
  
-### 3. 原理解释
+### 3. 步骤解释
 * 由于我们尽量让v8和il2cpp直接交互，所以il2cpp版本里，wrapper就是C++的形式而非C#的形式。FunctionBridge.h承担的就是原有的wrapper角色。
 * FunctionBridge.h目前是需要编译进nativePlugins的，所以il2cpp版本才需要你经常自行编译native plugin.
 * 不同函数签名的函数会在FunctionBridge.h里生成一个对应的wrapper函数。当然我们也支持反射的方式调用，其性能目前浅测也相差不大。
