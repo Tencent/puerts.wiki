@@ -25,3 +25,11 @@ v2版本的优化仅针对Unity Il2cpp模式。
 * FunctionBridge.h目前是需要编译进nativePlugins的，所以il2cpp版本才需要你经常自行编译native plugin.
 * 在Unity中，我们提供了`Generate FunctionBridge.h`，是全量遍历所有Assembly，生成所有函数的wrapper。另外也提供了`Generate FunctionBridge.h(Configure)`，是只为生成列表中配置的类生成wrapper，其余使用反射机制调用。
 * `Generate FunctionBridge.h`同时还会生成C#到JS调用的bridge，因此不再需要UsingFunc和UsingAction
+
+### 4. 兼容性
+v2版本有以下地方与原版不一致：
+1. DateTime不再映射到js Date对象，见：https://github.com/Tencent/puerts/issues/1145
+2. TypedValue只能传给object类型
+3. 反射模式下，如果一个函数无重载也无默认参数，不会进行参数检查
+4. Ref所使用的下标由['value']变为[0]（尽量使用puer.$ref和puer.$unref的话，不受影响）
+5. 1.4版本log中提到过的，2.0版本没有自带require
