@@ -37,3 +37,8 @@ v2版本有以下地方与原版不一致：
 ### 5.FAQ
 1. ios构建时报hash_map头找不到。
 Unity构建时，一部分头文件不会自动打包到产物xcode项目里。你可以在`你的Unity.app/Contents/il2cpp/external/`下找到缺失的内容，复制到`iosbuild目录/Libraries/external/`即可。
+2. 2021及以上版本Puerts_il2cpp.cpp有编译错误
+需要手动添加2021适配宏。在该Puerts_il2cpp.cpp顶部就有，取消该行的注释即可。
+```
+//#define UNITY_2021_1_OR_NEWER
+```
