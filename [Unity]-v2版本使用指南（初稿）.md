@@ -33,3 +33,7 @@ v2版本有以下地方与原版不一致：
 3. 反射模式下，如果一个函数无重载也无默认参数，不会进行参数检查
 4. Ref所使用的下标由['value']变为[0]（尽量使用puer.$ref和puer.$unref的话，不受影响）
 5. 1.4版本log中提到过的：2.0版本不自带require
+
+### 5.FAQ
+1. ios构建时报hash_map头找不到。
+Unity构建时，一部分头文件不会自动打包到产物xcode项目里。你可以在`你的Unity.app/Contents/il2cpp/external/`下找到缺失的内容，复制到`iosbuild目录/Libraries/external/`即可。
