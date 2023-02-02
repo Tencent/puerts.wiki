@@ -31,7 +31,7 @@ puerts负责构建v8依赖库的仓库是https://github.com/puerts/backend-v8（
 
 > 1.3版本及以前，这里用的是sh make_osx.sh
 
-> 1.4版本后，这里用的是ts-node --esm make.mts
+> 1.4正式版本后，这里用的是ts-node --esm make.mts
 
 > 总之，请以action中写的为准。
 
