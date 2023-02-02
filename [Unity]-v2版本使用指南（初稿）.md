@@ -44,3 +44,6 @@ v2版本有以下地方与原版不一致：
     ```
     //#define UNITY_2021_1_OR_NEWER
     ```
+3. 2.0不自带require后，我应该如何处理CommonJS格式的模块？
+
+    2.0版本虽然不自带require，但在packages中自带了CommonJS补丁upm包，参见：https://github.com/Tencent/puerts/tree/unity-2.0.x/unity/Assets/commonjs/upm
