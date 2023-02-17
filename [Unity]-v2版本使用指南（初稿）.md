@@ -22,8 +22,8 @@ v2版本的优化仅针对Unity Il2cpp模式。目前仅在2020.3.35测试。
 * 由于我们尽量让v8和il2cpp直接交互，所以il2cpp版本里，wrapper就是C++的形式而非C#的形式。FunctionBridge.h承担的就是原有的wrapper角色。
 * FunctionBridge.h目前是需要编译进nativePlugins的，所以il2cpp版本才需要你经常自行编译native plugin.
 * 不同函数签名的函数会在FunctionBridge.h里生成一个对应的wrapper函数。当然我们也支持反射的方式调用，其性能目前浅测也相差不大。
-* 在Unity中，我们提供了`Generate FunctionBridge.h`，会全量遍历所有Assembly，生成所有函数的wrapper。另外也提供了`Generate FunctionBridge.h(Configure)`，只会为生成列表中配置的类生成wrapper，其余使用反射机制调用。
-* `Generate FunctionBridge.h`同时还会生成C#到JS调用的bridge，因此不再需要UsingFunc和UsingAction
+* 在Unity中，我们提供了`Generate/FunctionBridge.h`，会全量遍历所有Assembly，生成所有函数的wrapper。另外也提供了`Generate/FunctionBridge.h(Configure)`，只会为生成列表中配置的类生成wrapper，其余使用反射机制调用。
+* `Generate/FunctionBridge.h`同时还会生成C#到JS调用的bridge，因此不再需要UsingFunc和UsingAction
 * 安装步骤中`CPP_OUTPUT_TO_NATIVE_SRC_UPM`就是为了让FunctionBridge.h直接生成到native_src_il2cpp目录。如果你不是使用upm方式安装puerts，则可以不添加该def，自行将头文件复制过去。
 
 ### 4. 兼容性
@@ -40,10 +40,7 @@ v2版本有以下地方与原版不一致：
     Unity构建时，一部分头文件不会自动打包到产物xcode项目里。你可以在`你的Unity.app/Contents/il2cpp/external/`下找到缺失的内容，复制到`iosbuild目录/Libraries/external/`即可。
 2. 2021及以上版本Puerts_il2cpp.cpp有编译错误
 
-    需要手动添加2021适配宏。在该Puerts_il2cpp.cpp顶部就有，取消该行的注释即可。
-    ```
-    //#define UNITY_2021_1_OR_NEWER
-    ```
+    需要添加2021适配宏。使用`Generate/il2cpp macro .h`，将Gen目录下生成的头文件复制到`Plugins/puerts_il2cpp`目录。
 3. 2.0不自带require后，我应该如何处理CommonJS格式的模块？
 
     2.0版本虽然不自带require，但在packages中自带了CommonJS补丁upm包，参见：https://github.com/Tencent/puerts/tree/unity-2.0.x/unity/Assets/commonjs/upm
